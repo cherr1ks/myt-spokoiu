@@ -12,3 +12,21 @@ for (const id of ['home','list','log','contact','start','minutes','sound','step'
 for (const file of ['style.css','cover.jpg','logo.svg','0.webp'])
   assert.ok(fs.statSync(file).size>0)
 console.log('Catalog, navigation and media OK')
+
+// Перевіряємо відхилені запити без доступу до сховища.
+const feedback = require('./api/feedback.js')
+async function testFeedback(){
+  const headers = {origin:'https://myt-spokoiu.vercel.app','content-type':'application/json'}
+  const data = {name:'Demo',email:'demo@example.org',website:'',message:'Test feedback',phone:''}
+  const response = {setHeader(){},status(code){this.code=code;return this},json(){}}
+  for (const phone of ['+380','+380 67 123 45 678','1234567891234','abc']) {
+    await feedback({method:'POST',headers,body:{...data,phone}},response)
+    assert.equal(response.code,422)
+  }
+  await feedback({method:'GET',headers},response)
+  assert.equal(response.code,405)
+  await feedback({method:'POST',headers:{...headers,origin:'https://example.org'},body:data},response)
+  assert.equal(response.code,403)
+  console.log('Feedback checks OK')
+}
+testFeedback().catch(e=>{console.error(e);process.exitCode=1})

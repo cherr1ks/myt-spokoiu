@@ -47,13 +47,14 @@
 </section>
 <section hidden id="log"><h1>Мій прогрес</h1><div id="records" class="panel"></div></section>
 <section hidden id="contact" class="grid md:grid-cols-2 gap-8">
-<div><h1>Напиши нам</h1><p>Яку практику варто додати? Поділися ідеєю або розкажи, що було незручно.</p><p class="mt-4">Навчальна форма перевіряє дані й готує текст для копіювання. Дані залишаються на цій сторінці. Не вказуй приватних відомостей.</p></div>
-<form class="panel grid gap-4" novalidate>
+<div><h1>Напиши нам</h1><p>Яку практику варто додати? Поділися ідеєю або розкажи, що було незручно.</p><p class="mt-4">Відгук і контакти надійдуть власнику сайту в приватне сховище Vercel. Телефон можна пропустити. Не вказуй медичних даних.</p></div>
+<form class="panel grid gap-4" method="post" action="/api/feedback" novalidate>
+<input type="text" id="website" hidden autocomplete="off" tabindex="-1" aria-label="Залиш порожнім">
 <label>Ім’я<input required autocomplete="given-name" maxlength="50"><small></small></label>
 <label>Електронна пошта<input type="email" required autocomplete="email" placeholder="name@example.com" maxlength="120"><small></small></label>
 <label>Телефон (необов’язково)<input type="tel" autocomplete="tel" placeholder="+380 67 123 45 67"><small></small></label>
 <label>Повідомлення<textarea required rows="3" maxlength="800"></textarea><small></small></label>
-<button class="primary">Підготувати відгук</button><p role="status" id="result" class="whitespace-pre-wrap break-all"></p><button type="button" id="copy" hidden>Скопіювати текст</button>
+<button class="primary disabled:opacity-60" id="send" type="submit">Надіслати відгук</button><p role="status" id="result"></p>
 </form></section>
 </main>
 <footer class="py-6 mt-10 border-t border-current/20 text-sm">Мить спокою · Сервіс не діагностує стан здоров’я та не замінює професійної допомоги.</footer>

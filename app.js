@@ -206,7 +206,7 @@ $('#close').onclick = () => dialog.close()
 dialog.onclose = stop
 window.addEventListener('pagehide',()=>dialog.close())
 
-const fields = all('form input,textarea')
+const fields = all('form label input,form textarea')
 const checks = [
   [/^(?=.*\p{L}.*\p{L})[\p{L} ’ʼ'-]{2,50}$/u,'Вкажи ім’я, щонайменше дві літери.'],
   [/^(?!.*\.\.)[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i,'Приклад адреси — name@example.com.'],
@@ -229,11 +229,14 @@ fields.forEach((field,i)=>{
     field.nextElementSibling.textContent=''
     field.removeAttribute('aria-invalid')
     $('#result').textContent=''
-    $('#copy').hidden=true
   }
 })
-$('form').onsubmit = e => {
+$('form').onsubmit = async e => {
   e.preventDefault()
+  const send = $('#send')
+  if (send.disabled) return
+  const result = $('#result')
+  result.textContent = ''
   let first
   fields.forEach((field,i)=>{
     const valid = checks[i][0].test(field.value.trim()) && field.validity.valid
@@ -242,16 +245,37 @@ $('form').onsubmit = e => {
     if (!valid) first ||= field
   })
   if (first) { first.focus(); return }
-  $('#result').textContent = 'Відгук готовий. Нічого не надіслано.\n'+fields.map(x=>x.value.trim()).filter(Boolean).join('\n')
-  $('#copy').hidden = false
-  $('#copy').textContent = 'Скопіювати текст'
-}
-$('#copy').onclick = async () => {
+  const [name,email,phone,message] = fields.map(f=>f.value.trim())
+  const website = $('#website').value
+  send.disabled = true
+  fields.forEach(f=>f.readOnly=true)
+  result.textContent='Надсилаємо…'
+  const controller = new AbortController()
+  const timeout = setTimeout(()=>controller.abort(),15000)
   try {
-    await navigator.clipboard.writeText($('#result').textContent.split('\n').slice(1).join('\n'))
-    $('#copy').textContent = 'Скопійовано'
-  } catch { $('#copy').textContent = 'Виділи текст вище та скопіюй вручну' }
+    const response = await fetch('/api/feedback',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,phone,message,website}),
+      signal:controller.signal
+    })
+    if(response.status===422) {
+      result.textContent='Перевір дані. Сервер відхилив відгук.'
+      return
+    }
+    if (response.status!==201) throw Error()
+    const receipt = await response.json()
+    if (!receipt.ok || !receipt.id) throw Error()
+    $('form').reset()
+    result.textContent='Дякуємо! Відгук отримано. Номер — '+receipt.id.slice(0,8)+'.'
+  } catch {
+    result.textContent='Надсилання не підтверджено. Текст залишився у формі. Спробуй пізніше.'
+  } finally {
+    clearTimeout(timeout)
+    send.disabled=false
+    fields.forEach(f=>f.readOnly=false)
+  }
 }
+
 const lib=document.createElement('script')
 lib.src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js'
 document.head.append(lib)

@@ -50,3 +50,6 @@
 @media(prefers-reduced-motion:reduce){.card:hover,#orb{transform:none!important}}
 
 .round{border-radius:50%}
+
+#filters{min-height:42px}
+#cards{min-height:240px;align-items:start}

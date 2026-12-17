@@ -217,9 +217,10 @@ fields.forEach((field,i)=>{
   field.nextElementSibling.id='error'+i
   field.setAttribute('aria-describedby','error'+i)
   field.oninput = () => {
-    if (i===2) {
-      const digits = field.value.replace(/\D/g,'').replace(/^(380|0)/,'').slice(0,9)
-      field.value = digits ? '+380 '+[digits.slice(0,2),digits.slice(2,5),digits.slice(5,7),digits.slice(7)].filter(Boolean).join(' ') : field.value === '+380 ' ? '' : field.value
+    if (i===2 && !/^(?:\+?3|\+?38)$/.test(field.value)) {
+      const raw = field.value.replace(/\D/g,'')
+      const digits = raw.replace(/^(380|0)/,'').slice(0,9)
+      field.value = digits ? '+380 '+[digits.slice(0,2),digits.slice(2,5),digits.slice(5,7),digits.slice(7)].filter(Boolean).join(' ') : raw==='380' ? '' : field.value
     }
     field.nextElementSibling.textContent=''
     field.removeAttribute('aria-invalid')

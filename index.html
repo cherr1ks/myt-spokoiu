@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мить спокою — дихання, медитація й увага</title>
+<meta name="description" content="Зроби коротку паузу з українськими практиками дихання, медитації й уваги. Вибери таймер, звук і стеж за своїм прогресом без реєстрації.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Мить спокою">
+<meta property="og:title" content="Мить спокою — час для себе">
+<meta property="og:description" content="Від однієї до десяти хвилин для дихання, тиші й уваги.">
+<meta property="og:url" content="https://myt-spokoiu.vercel.app/">
+<meta property="og:image" content="https://myt-spokoiu.vercel.app/cover.jpg">
+<meta property="og:image:alt" content="Човен на тихому гірському озері">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
+<script defer src="app.js"></script>
+</head>
+<body class="bg-[#faf9f5] text-[#193f36] dark:bg-[#10231f] dark:text-[#f6f3e9]">
+<header class="flex flex-wrap items-center justify-between py-5 gap-3">
+<a class="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight" href="#home"><img src="logo.svg" alt="" width="42" height="42">Мить спокою</a>
+<nav aria-label="Основне меню" class="flex justify-between order-last w-full md:order-none md:w-auto md:gap-7">
+<a href="#home">Головна</a><a href="#list">Практики</a><a href="#log">Мій прогрес</a><a href="#contact">Зв’язок</a>
+</nav>
+<button id="theme" aria-label="Темна тема" class="round" aria-pressed="false"><svg class="dark:hidden" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg><span class="hidden dark:block text-2xl">☀</span></button>
+</header>
+<main>
+<p id="notice" role="status"></p>
+<section id="home" class="relative overflow-hidden rounded-3xl">
+<img class="scene" src="0.webp" alt="" fetchpriority="high" width="1200" height="630">
+<div class="relative p-6 sm:p-12 lg:p-16">
+<p class="label">☼ &nbsp; Щоденні практики</p>
+<h1>Час для себе</h1>
+<p class="max-w-sm text-lg mb-7">Зроби паузу серед справ. Почни з хвилини рівного дихання або обери власну практику.</p>
+<button class="primary" data-open="1"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor"><path d="M2 1v14L14 8Z"/></svg>Почати дихання</button>
+</div></section>
+<section id="list" class="my-9">
+<div class="flex flex-wrap gap-3 items-center justify-between mb-5"><h2>Обери практику</h2><div id="filters" class="flex flex-wrap gap-1"></div></div>
+<div id="cards" class="grid md:grid-cols-3 gap-5" aria-live="polite">Завантаження практик…</div>
+<noscript>Для таймера потрібен JavaScript.</noscript>
+</section>
+<section hidden id="log"><h1>Мій прогрес</h1><div id="records" class="panel"></div></section>
+<section hidden id="contact" class="grid md:grid-cols-2 gap-8">
+<div><h1>Напиши нам</h1><p>Яку практику варто додати? Поділися ідеєю або розкажи, що було незручно.</p><p class="mt-4">Навчальна форма перевіряє дані й готує текст для копіювання. Дані залишаються на цій сторінці. Не вказуй приватних відомостей.</p></div>
+<form class="panel grid gap-4" novalidate>
+<label>Ім’я<input required autocomplete="given-name" maxlength="50"><small></small></label>
+<label>Електронна пошта<input type="email" required autocomplete="email" placeholder="name@example.com" maxlength="120"><small></small></label>
+<label>Телефон (необов’язково)<input type="tel" autocomplete="tel" placeholder="+380 67 123 45 67" maxlength="18"><small></small></label>
+<label>Повідомлення<textarea required rows="3" maxlength="800"></textarea><small></small></label>
+<button class="primary">Підготувати відгук</button><p role="status" id="result" class="whitespace-pre-wrap break-all"></p><button type="button" id="copy" hidden>Скопіювати текст</button>
+</form></section>
+</main>
+<footer class="py-6 mt-10 border-t border-current/20 text-sm">Мить спокою · Сервіс не діагностує стан здоров’я та не замінює професійної допомоги.</footer>
+<dialog aria-labelledby="title">
+<div class="flex justify-between gap-3 items-center"><h2 id="title"></h2><button class="round" aria-label="Закрити" id="close">✕</button></div>
+<p id="info" class="my-3"></p>
+<div class="dial"><div id="orb"></div><strong id="step" aria-live="polite"></strong><span id="time" role="timer"></span></div>
+<div class="flex gap-3 my-5">
+<label class="flex-1">Тривалість<select id="minutes"><option value="1">1 хв</option><option value="3">3 хв</option><option value="5">5 хв</option><option value="10">10 хв</option></select></label>
+<label class="flex-1">Звук<select id="sound"><option>Тиша</option><option>Хвилі</option><option>Дзвони</option></select></label>
+</div><p id="audioError" role="status"></p>
+<div class="flex gap-3"><button class="primary grow" id="start">Почати</button><button id="reset">Скинути</button></div>
+</dialog>
+</body></html>

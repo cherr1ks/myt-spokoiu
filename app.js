@@ -210,17 +210,21 @@ const fields = all('form input,textarea')
 const checks = [
   [/^(?=.*\p{L}.*\p{L})[\p{L} ’ʼ'-]{2,50}$/u,'Вкажи ім’я, щонайменше дві літери.'],
   [/^(?!.*\.\.)[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i,'Приклад адреси — name@example.com.'],
-  [/^(?:\+380 \d{2} \d{3} \d{2} \d{2})?$/,'Введи повний номер +380 XX XXX XX XX або залиш поле порожнім.'],
+  [/^(?:\+380 [1-9]\d \d{3} \d{2} \d{2})?$/,'Введи повний номер +380 XX XXX XX XX або залиш поле порожнім.'],
   [/^[\s\S]{10,800}$/u,'Напиши від 10 до 800 символів.']
 ]
 fields.forEach((field,i)=>{
   field.nextElementSibling.id='error'+i
   field.setAttribute('aria-describedby','error'+i)
   field.oninput = () => {
-    if (i===2 && !/^(?:\+?3|\+?38)$/.test(field.value)) {
-      const raw = field.value.replace(/\D/g,'')
-      const digits = raw.replace(/^(380|0)/,'').slice(0,9)
-      field.value = digits ? '+380 '+[digits.slice(0,2),digits.slice(2,5),digits.slice(5,7),digits.slice(7)].filter(Boolean).join(' ') : raw==='380' ? '' : field.value
+    if (i===2) {
+      const value = field.value.trim()
+      const compact = value.replace(/[ ()-]/g,'')
+      const match = /^(?:\+?380|0)([1-9]\d{8})$/.exec(compact)
+      if (match) {
+        const digits = match[1]
+        field.value = '+380 '+[digits.slice(0,2),digits.slice(2,5),digits.slice(5,7),digits.slice(7)].join(' ')
+      }
     }
     field.nextElementSibling.textContent=''
     field.removeAttribute('aria-invalid')

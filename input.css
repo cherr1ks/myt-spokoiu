@@ -27,7 +27,7 @@
 .primary{gap:10px;padding:14px 25px;font-weight:bold}
 .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:bold}
 .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 58%}
-#home:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--hero) 3%,color-mix(in srgb,var(--hero) 96%,transparent) 29%,transparent 68%)}
+#home:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--hero) 3%,color-mix(in srgb,var(--hero) 94%,transparent) max(31%, 400px),transparent max(68%, 596px))}
 #home>div{z-index:2}
 #filters button{padding:6px 13px;font-size:.94rem}
 #filters button:hover{background:var(--mint)}

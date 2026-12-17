@@ -14,3 +14,6 @@
 - input.css — джерело Tailwind CSS 4.3.0, style.css — готова збірка. Для зміни стилів встановіть npm install --no-save tailwindcss@4.3.0 @tailwindcss/cli@4.3.0 та виконайте npx @tailwindcss/cli -i input.css -o style.css --minify.
 - Перевірки — node --check app.js і node checks.cjs. Для релізів призначено гілку release.
 - Ілюстрації створено програмно з допомогою OpenAI Codex.
+
+## Автоматична публікація
+GitHub Actions запускає перевірки для кожного push у main. Після успішного виконання publish.yml оновлює release. За цією гілкою стежить Vercel Production.
